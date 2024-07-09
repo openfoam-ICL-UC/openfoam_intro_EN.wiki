@@ -1,6 +1,6 @@
 # [Workshop -  Introduction to OpenFOAM for Chemical Engineering and related disciplines]()
 
-> ## [OpenFOAM Installation - Windows]()
+> ## [OpenFOAM Installation - Windows](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-Windows)
 
 > ## [OpenFOAM Installation - macOS]()
 
