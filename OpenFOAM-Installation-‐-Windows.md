@@ -22,7 +22,7 @@ Follow the instructions on the following Microsoft Learn page to install Visual 
 
 ### Installing Windows Terminal
 
-In addition to Visual Studio Code, Windows Terminal is an invaluable tool for managing your Windows Subsystem for Linux distribution. To install it, follow the instructions in the optional subsection ["Instalación de Terminal Windows (opcional)](https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-vscode#install-windows-terminal-optional)
+In addition to Visual Studio Code, Windows Terminal is an invaluable tool for managing your Windows Subsystem for Linux distribution. To install it, follow the instructions in the optional subsection ["Windows Terminal Installation (optional)](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode#install-windows-terminal-optional)
 
 ### Installing OpenFOAM in WSL
 
