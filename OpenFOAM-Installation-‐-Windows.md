@@ -12,4 +12,4 @@ If you have never used the Linux command line or want to ensure that you configu
 
 [Training: Introduction to Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about?source=recommendations)
 
-If you haven't done so already, the first time you open Ubuntu in Windows Subsystem for Linux, you will need to create a user and password. If you encounter any issues, visit the following page: [Setting up Ubuntu on WSL](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-Windows/_edit#)
+If you haven't done so already, the first time you open Ubuntu in Windows Subsystem for Linux, you will need to create a user and password. If you encounter any issues, visit the following page: [Setting up Ubuntu on WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password)
