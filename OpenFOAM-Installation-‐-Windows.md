@@ -63,3 +63,45 @@ To run graphical interfaces from WSL, you need to update the drivers for your vi
 ParaView installation is done directly by typing the following line in the WSL Windows Terminal:
 
 `sudo apt install paraview`
+
+## Using OpenFOAM and Testing the Installation of OpenFOAM + ParaView
+
+1. To access the functionalities of OpenFOAM from the terminal, you need to start the OpenFOAM shell. This must be done each time you open a terminal:
+
+`openfoam2406`
+
+If you are able to run this command, you will see a message that says "OpenFOAM shell session - use 'exit' to quit."
+
+2. From the OpenFOAM shell, navigate to your home directory, make a copy of the pitzDaily tutorial folder from pimpleFoam, and then enter the pitzDaily directory:
+
+`cd`
+
+`cp -r $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/pitzDaily/ .`
+
+`cd pitzDaily`
+
+This tutorial, or case, involves the [simulation of steady-state turbulent flow over a backward-facing step](https://www.openfoam.com/documentation/tutorial-guide/3-compressible-flow/3.1-steady-turbulent-flow-over-a-backward-facing-step).
+
+3. Generate the computational grid:
+
+`blockMesh`
+
+4. Run the `pimpleFoam` solver for incompressible, unsteady flow:
+
+`pimpleFoam`
+
+You will see many numbers appearing in the terminal, representing information from each iteration of the algorithm. Wait between 30 seconds and 2 minutes until the algorithm finishes. You will notice the message "End." If you type the command:
+
+`ls`
+
+A list of files in the directory will be shown, and you will notice a series of folders from 0.01 to 0.3. These folders contain the simulation results, which include pressure and velocity as a function of space for each saved time step. To visualize these results, use ParaView.
+
+5. First, create an empty file that will allow ParaView to connect with the folders containing the case solution:
+
+`touch foam.foam`
+
+Then, open the case in ParaView using the foam.foam file:
+
+`paraview foam.foam`
+
+6. In ParaView, a window will open, but initially, nothing will be displayed.
