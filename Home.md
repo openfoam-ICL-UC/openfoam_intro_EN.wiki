@@ -1,7 +1,5 @@
 Welcome to the openfoam_intro_EN wiki!
 
-Welcome to the openfoam_intro_ES wiki!
-
 Here yo will finf the documentation for the different course sections, includin the documentation for the cases in OpenFOAM and the Jupyter Notebooks.
 
 This workshop has two sessions with two parts each one. Below is a summary of each session with their respective learning objectives:
