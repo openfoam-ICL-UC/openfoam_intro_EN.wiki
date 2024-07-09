@@ -105,3 +105,11 @@ Then, open the case in ParaView using the foam.foam file:
 `paraview foam.foam`
 
 6. In ParaView, a window will open, but initially, nothing will be displayed.
+
+![View of ParaView upon opening](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/blob/main/Documentation/Figures/paraview_1.png)
+
+7. To display the solution, click the 'Apply' button. If the simulation has been executed correctly, you will be able to view the following pressure profile on a 2-D mesh. This profile represents the pressure after 0.01 seconds since the simulation started.
+
+![Pressure profile after 0.1 seconds of simulation for the pitzDaily case.](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/blob/main/Documentation/Figures/paraview_2.png)
+
+Congratulations! You have successfully completed your OpenFOAM installation.
