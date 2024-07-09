@@ -47,3 +47,19 @@ Now that we have WSL, we can use the easiest and most robust way to install Open
 5. Install the latest version of OpenFOAM. For this workshop:
 
 `sudo apt-get install openfoam2406-default`
+
+## Installing ParaView
+
+ParaView is a visualization software for computational mechanics simulation results. This software is not installed by default in OpenFOAM, and it is necessary to visualize and analyze the results.
+
+### Compatibility of Graphical Interfaces in WSL
+
+To run graphical interfaces from WSL, you need to update the drivers for your video card. In the following section of the official Microsoft documentation for WSL, you will find links to download the appropriate drivers for your video card (Intel, NVIDIA, or AMD):
+
+[Installation of GUI Application Support](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps#install-support-for-linux-gui-apps)
+
+### Direct Installation of ParaView Using the apt Package Manager
+
+ParaView installation is done directly by typing the following line in the WSL Windows Terminal:
+
+`sudo apt install paraview`
