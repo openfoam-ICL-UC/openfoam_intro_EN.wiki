@@ -10,6 +10,6 @@ Windows Subsystem for Linux (WSL) allows you to install Linux distributions with
 
 If you have never used the Linux command line or want to ensure that you configure your WSL correctly, we recommend the following tutorial (30 minutes):
 
-[Training: Introduction to Windows Subsystem for Linux](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-Windows/_edit#)
+[Training: Introduction to Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about?source=recommendations)
 
 If you haven't done so already, the first time you open Ubuntu in Windows Subsystem for Linux, you will need to create a user and password. If you encounter any issues, visit the following page: [Setting up Ubuntu on WSL](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-Windows/_edit#)
