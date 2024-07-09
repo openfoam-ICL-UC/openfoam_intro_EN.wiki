@@ -8,7 +8,7 @@ Windows Subsystem for Linux (WSL) allows you to install Linux distributions with
 
 [Installing Linux on Windows with WSL](https://learn.microsoft.com/es-es/windows/wsl/install)
 
-If you have never used the Linux command line or want to ensure that you configure your WSL correctly, we recommend accessing the following tutorial (30 minutes):
+If you have never used the Linux command line or want to ensure that you configure your WSL correctly, we recommend the following tutorial (30 minutes):
 
 [Training: Introduction to Windows Subsystem for Linux](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-Windows/_edit#)
 
