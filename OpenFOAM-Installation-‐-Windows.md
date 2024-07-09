@@ -26,7 +26,7 @@ In addition to Visual Studio Code, Windows Terminal is an invaluable tool for ma
 
 ### Installing OpenFOAM in WSL
 
-Now that we have WSL, we can use the easiest and most robust way to install OpenFOAM from Linux, which is to use the package manager apt-get to install a precompiled version of OpenFOAM.
+Now that we have WSL, we can use the easiest and most robust way to install OpenFOAM in Linux, which is to use the package manager apt-get to install a precompiled version of OpenFOAM.
 
 1. Use Windows Terminal to open the WSL terminal.
 
