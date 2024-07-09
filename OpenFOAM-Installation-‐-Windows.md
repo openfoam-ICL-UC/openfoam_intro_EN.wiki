@@ -6,7 +6,7 @@ The most flexible and powerful way to install OpenFOAM on Windows is to install 
 
 Windows Subsystem for Linux (WSL) allows you to install Linux distributions within Windows as a development environment. The following page is the official Microsoft tutorial for installing Windows Subsystem for Linux. These instructions install the default distribution, Ubuntu, which is suitable for subsequently installing OpenFOAM.
 
-[Installing Linux on Windows with WSL](https://learn.microsoft.com/es-es/windows/wsl/install)
+[Installing Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
 
 If you have never used the Linux command line or want to ensure that you configure your WSL correctly, we recommend the following tutorial (30 minutes):
 
