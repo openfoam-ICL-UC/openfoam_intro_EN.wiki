@@ -23,7 +23,7 @@ This workshop has two sessions with two parts each one. Below is a summary of ea
 1. Apply an OpenFOAM workflow to solve an existing tutorial on multiphase flow with phase change.
 2. Modify an existing OpenFOAM case using the relevant dictionaries.
 
-## Autores:
+### Autores:
 Catalina Pino Muñoz, Research Associate, Earth Science and Engineering Department, Imperial College London
 
 Felipe Huerta, Assistant Professor, Departamento de Ingeniería Química y Bioprocesos, Pontificia Universidad Católica de Chile
