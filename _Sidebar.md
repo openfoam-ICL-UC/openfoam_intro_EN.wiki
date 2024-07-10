@@ -10,7 +10,7 @@
 
 > ### [(b) The Finite Volume Method (FVM)](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/The-Finite-Volume-Method-(FVM))
 
-> ### [(c) Unsteady 1-D Forced Heat Convection]()
+> ### [(c) Unsteady 1-D Forced Heat Convection](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/Unsteady-1%E2%80%90D-Forced-Heat-Convection)
 
 ## 1.2. OpenFOAM for Solving Forced Convection
 
