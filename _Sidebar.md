@@ -12,16 +12,20 @@
 
 > ### [(c) Unsteady 1-D Forced Heat Convection](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/Unsteady-1%E2%80%90D-Forced-Heat-Convection)
 
-## 1.2. OpenFOAM for Solving Forced Convection
+## 1.2. Implementation of the Numerical Solution to a Transport Phenomena Problem in OpenFOAM
 
 > ### [(a) Introduction to OpenFOAM and Workflow]()
 
 > ### [(b) Unsteady 3-D Forced Heat Convection]()
 
-## 2.1. Post-Processing 3-D Results in OpenFOAM
+## 1.3. Hands-on setup of a 3-D unsteady forced convection problem
+
+## 2.1. Post-Processing of Results in OpenFOAM
 
 > ### [(a) Post-Processing Results with ParaView and OpenFOAM functionObjects]()
 
-## 2.2. OpenFOAM Workflow for a Multicomponent Evaporation Case
+## 2.2. Advanced Examples and Solvers of OpenFOAM for Coupled Transport Phenomena
 
 > ### [(a) OpenFOAM Workflow for a Multicomponent Evaporation Case]()
+
+## 2.3. Recycle a case to simulate a complex process
