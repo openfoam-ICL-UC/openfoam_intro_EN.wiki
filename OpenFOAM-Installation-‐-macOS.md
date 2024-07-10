@@ -22,7 +22,7 @@ Additionally, this [tutorial](https://www.youtube.com/watch?v=xXdD-5xxXio) expla
 
 The official instructions for Docker installation on macOS can be found on the next page.
 
-[Installing Docker Desktop on MAC]((https://docs.docker.com/desktop/install/mac-install/)
+[Installing Docker Desktop on MAC](https://docs.docker.com/desktop/install/mac-install/)
 
 ### Installing Visual Studio Code on macOS
 
