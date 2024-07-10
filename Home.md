@@ -27,6 +27,8 @@ This workshop has two days with three parts each day. Below is a summary of each
 
 #### Day 2, Part 3: Recycle a case to simulate a complex process
 
+Use the sidebar to navigate through the content of the different workshop sections.
+
 ### Autores:
 Catalina Pino Muñoz, Research Associate, Earth Science and Engineering Department, Imperial College London
 
