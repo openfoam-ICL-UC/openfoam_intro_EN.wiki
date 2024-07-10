@@ -60,45 +60,46 @@ Then, open the Terminal app.
 
 If you can execute this command, an interactive `shell` with the OpenFOAM environment will open, and your terminal will change to `openfoam$`.
 
-From the OpenFOAM page, navigate to the pitzDaily tutorial folder of pimpleFoam and download the tutorial to the openfoam-docker directory.
+2. From the OpenFOAM page, navigate to the [pitzDaily tutorial folder](https://develop.openfoam.com/Development/openfoam/-/tree/master/tutorials/incompressible/pimpleFoam/RAS/pitzDaily?ref_type=heads) of pimpleFoam and download the tutorial to the openfoam-docker directory.
 
 Then, in the Terminal app, change the directory.
 
-bash
-Copy code
-cd openfoam-master-tutorials-incompressible-pimpleFoam-RAS-pitzDaily/tutorials/incompressible/pimpleFoam/RAS/pitzDaily/
-Generate the computational grid:
+`cd openfoam-master-tutorials-incompressible-pimpleFoam-RAS-pitzDaily/tutorials/incompressible/pimpleFoam/RAS/pitzDaily/`
 
-Copy code
-blockMesh
-Run the pimpleFoam solver for unsteady incompressible flow:
+3. Generate the computational grid:
 
-Copy code
-pimpleFoam
+`blockMesh`
+
+4. Run the pimpleFoam solver for unsteady incompressible flow:
+
+`pimpleFoam`
+
 Many numbers will appear in the terminal, representing information for each iteration of the algorithm. Wait between 30 seconds and 2 minutes until the algorithm finishes. You will see the message "End". If you type the command
 
-bash
-Copy code
-ls
+`ls`
+
 A list of files in the directory will be displayed, and you will notice a series of folders numbered from 0.01 to 0.3. These folders contain the simulation results, i.e., pressure and velocity as a function of space for each time step where the solution was saved. To visualize these results, use ParaView.
 
-ParaView is used natively on macOS to connect to the folders containing the case solution. First, use an OpenFOAM function that converts the solution files to VTK format.
+5. ParaView is used natively on macOS to connect to the folders containing the case solution. First, use an OpenFOAM function that converts the solution files to VTK format.
 
-Copy code
-foamToVTK
-This generates a new folder in the case directory named "VTK," containing a series of files in VTK format (.vtm, .vtu, .vtp) for each saved time step of the solution.
+`foamToVTK`
+
+This generates a new folder in the case directory named "VTK", containing a series of files in VTK format (.vtm, .vtu, .vtp) for each saved time step of the solution.
 
 Alternatively, you can create a blank file that will allow ParaView to connect to the folders containing the case solution.
 
-bash
-Copy code
-touch foam.foam
+`touch foam.foam`
+
 Then, open the ParaView app and load the VTK files (or the blank foam.foam file) from the case folder.
 
-In ParaView, a window will open, initially showing nothing.
+`paraview foam.foam`
+
+6. In ParaView, a window will open, initially showing nothing.
+
 ParaView view when opened
 
-To display the solution, click the "Apply" button. If the simulation has been executed correctly, you will see the following pressure profile on a 2-D mesh. This profile represents the pressure after 0.01 seconds of the simulation starting.
+To display the solution, click the "Apply" button. If the simulation has been executed correctly, you will see the following pressure profile on a 2-D mesh. This profile represents the pressure after 0.01 seconds of simulation.
+
 Pressure profile after 0.1 s of simulation for the pitzDaily case
 
 Congratulations! You have successfully completed your OpenFOAM installation.
