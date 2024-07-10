@@ -36,7 +36,9 @@ Installing `Visual Studio Code` is straightforward by entering the following lin
 
 OpenCFD Ltd. uses [Docker Hub](https://hub.docker.com/u/opencfd) to distribute containers with pre-packaged, pre-compiled versions of OpenFOAM for Linux, macOS, and Windows. These containers allow binaries compiled on one OS to run on another OS without significant performance loss. The available OpenFOAM image uses the latest version of Ubuntu LTS.
 
-The image ending in `-default` it is the just-give-me-everything image, which include the OpenFOAM tutorials. 
+The image ending in "-default" it is the just-give-me-everything image, which include the OpenFOAM tutorials. 
+
+Follow the instructions in the developmet OpenFOAM page to complete the installation.
 
 [Installing OpenFOAM Docker](https://develop.openfoam.com/Development/openfoam/-/wikis/precompiled/docker)
 
