@@ -6,7 +6,7 @@
 
 ## 1.1. Introduction to the Finite Volume Method in OpenFOAM
 
-> ### [(a) OpenFOAM: An Essential Tool for Chemical and Process Engineering]()
+> ### [(a) OpenFOAM: An Essential Tool for Chemical and Process Engineering](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM:-An-Essential-Tool-for-Chemical-and-Process-Engineering)
 
 > ### [(b) The Finite Volume Method (FVM)]()
 
