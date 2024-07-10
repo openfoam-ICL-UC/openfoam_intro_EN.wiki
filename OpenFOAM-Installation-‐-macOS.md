@@ -96,10 +96,10 @@ Then, open the ParaView app and load the VTK files (or the blank foam.foam file)
 
 6. In ParaView, a window will open, initially showing nothing.
 
-ParaView view when opened
+![ParaView view when opened](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/blob/main/Documentation/Figures/paraview_1_EN.png)
 
 To display the solution, click the "Apply" button. If the simulation has been executed correctly, you will see the following pressure profile on a 2-D mesh. This profile represents the pressure after 0.01 seconds of simulation.
 
-Pressure profile after 0.1 s of simulation for the pitzDaily case
+![Pressure profile after 0.1 seconds of simulation for the pitzDaily case.](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/blob/main/Documentation/Figures/paraview_2.png)
 
 Congratulations! You have successfully completed your OpenFOAM installation.
