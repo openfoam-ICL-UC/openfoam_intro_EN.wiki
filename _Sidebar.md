@@ -2,7 +2,7 @@
 
 > ## [OpenFOAM Installation - Windows](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-Windows)
 
-> ## [OpenFOAM Installation - macOS]()
+> ## [OpenFOAM Installation - macOS](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM-Installation-%E2%80%90-macOS)
 
 ## 1.1. Introduction to the Finite Volume Method in OpenFOAM
 
