@@ -8,7 +8,7 @@
 
 > ### [(a) OpenFOAM: An Essential Tool for Chemical and Process Engineering](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/OpenFOAM:-An-Essential-Tool-for-Chemical-and-Process-Engineering)
 
-> ### [(b) The Finite Volume Method (FVM)]()
+> ### [(b) The Finite Volume Method (FVM)](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/The-Finite-Volume-Method-(FVM))
 
 > ### [(c) Unsteady 1-D Forced Heat Convection]()
 
