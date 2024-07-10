@@ -19,7 +19,7 @@ This workshop has two days with three parts each day. Below is a summary of each
 1. Generate explanatory figures of the relevant transport phenomena using ParaView filters.
 2. Write a functionObject code to calculate quantities of engineering interest.
 
-### Day 2, Part 2: OpenFOAM Workflow for a Multicomponent Evaporation Case - learning objectives
+#### Day 2, Part 2: OpenFOAM Workflow for a Multicomponent Evaporation Case - learning objectives
 1. Apply an OpenFOAM workflow to solve an existing tutorial on multiphase flow with phase change.
 2. Modify an existing OpenFOAM case using the relevant dictionaries.
 
