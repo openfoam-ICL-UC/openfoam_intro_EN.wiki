@@ -2,7 +2,7 @@
 
 In this tutorial, you will learn how to use ParaView to post-process simulation results obtained with OpenFOAM. These skills will be transferable to any object that can be saved in .VTK format. Additionally, you will learn basic principles to improve the quality of your illustrations. To post-process a simulation case, you need results to post-process. These results will be those obtained during Day 1 for the 3-D heat convection in an unsteady state in a circular pipe.
 
-#### 1. Running the tubeConv_grande Case
+#### 1. Running the tubeConv Case
 
 First, make sure you have the repository on your Linux system, Windows Subsystem for Linux, or Docker. To do this:
 
