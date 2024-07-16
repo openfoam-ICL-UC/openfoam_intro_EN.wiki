@@ -101,4 +101,99 @@ $$
 A fundamental step of the finite volume method is to convert the volumetric integrals appearing in our approximation into surface integrals in the control volumes. For this, we use the divergence theorem or Gauss's theorem, which states that the outward flux of a vector field through a closed surface is equal to the volume integral of the divergence over the region within the same surface. The divergence theorem in its general form for multiple dimensions is defined as:
 
 $$
-\int_{
+\int_{V_P} \nabla \cdot \mathbf{\Phi} d V = \int_{A_P} \mathbf{\Phi} \cdot d \mathbf{A}
+$$
+
+where $\mathbf{\Phi}$ is a vector field, and $A_P$ represents the surface of the control volume $V_P$.
+
+For the integration of the time derivative term, we assume the value of $T_P$ in the volume remains uniform over the interval $\Delta t = t_{n+1} - t_n$, resulting in the following discretized term:
+
+$$
+\rho C_p V_P \frac{T_P^{n+1} - T_P^n}{\Delta t}
+$$
+
+In our one-dimensional problem, the spatial domain comprises the control volumes $i-1$ and $i+1$, represented by the letters $E$ and $W$, respectively. These control volumes and the grid form a line. The number of control volumes, or nodes, is $N$, and the coordinate $x_i$ is the position of the central point $P$ of the $i^{\text{th}}$ control volume. Additionally, $T_i^n$ represents the average value of the temperature in the control volume $i$ at time $t_n$.
+
+The energy accumulation term is given by:
+
+$$
+\rho \hat{c}_p V_P \frac{T_P^{n+1} - T_P^n}{\Delta t}
+$$
+
+where $V_P = A_P \Delta x$ is the volume of the control volume.
+
+The convection term is given by:
+
+$$
+\rho C_p v_0 \int_{V_P} \frac{\partial T}{\partial x} dV = \rho C_p v_0 A_P \left(T_e - T_w\right)
+$$
+
+The conduction term is given by:
+
+$$
+-k \int_{V_P} \frac{\partial^2 T}{\partial x^2} dV = -k A_P \left(\frac{T_E - T_P}{\Delta x} - \frac{T_P - T_W}{\Delta x}\right)
+$$
+
+The source term is given by:
+
+$$
+\int_{V_P} S dV = S V_P = \frac{-4 h A_P (T_P - T_\text{aire})}{d_i} \Delta x
+$$
+
+### Implementation in Python
+
+Below is the Python implementation of the finite volume method for the given heat transfer problem:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define problem parameters
+L = 1.0  # Length of the pipe (m)
+d_i = 0.0508  # Internal diameter of the pipe (m)
+T_in = 70  # Inlet temperature (K)
+T_air = 298.15  # Ambient temperature (K)
+h = 25  # Natural convection heat transfer coefficient (W/m^2.K)
+rho = 838.645  # Density (kg/m^3)
+C_p = 2014.03  # Specific heat at constant pressure (J/kg.K)
+k = 0.16  # Thermal conductivity (W/m.K)
+v_0 = 0.1  # Fluid velocity (m/s)
+dx = 0.01  # Spatial step (m)
+dt = 1  # Time step (s)
+time_steps = 3000  # Number of time steps
+
+# Define number of grid points
+N = int(L/dx)
+
+# Initialize temperature array
+T = np.full(N, T_in)
+
+# Define source term
+S = lambda T: -4 * h * (T - T_air) / d_i
+
+# Time integration loop
+for n in range(time_steps):
+    T_new = T.copy()
+    for i in range(1, N-1):
+        # Convection term
+        conv_term = -rho * C_p * v_0 * (T[i+1] - T[i-1]) / (2 * dx)
+        # Conduction term
+        cond_term = k * (T[i+1] - 2*T[i] + T[i-1]) / dx**2
+        # Source term
+        source_term = S(T[i])
+        # Update temperature
+        T_new[i] = T[i] + dt * (conv_term + cond_term + source_term) / (rho * C_p)
+    # Apply boundary conditions
+    T_new[0] = T_in
+    T_new[-1] = T[-2]
+    # Update temperature array
+    T = T_new.copy()
+
+# Plot results
+x = np.linspace(0, L, N)
+plt.plot(x, T, label='Temperature')
+plt.xlabel('x (m)')
+plt.ylabel('Temperature (K)')
+plt.title('Temperature Distribution along the Pipe')
+plt.legend()
+plt.show()
