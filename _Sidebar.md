@@ -20,6 +20,8 @@
 
 ## 1.3. Hands-on setup of a 3-D unsteady forced convection problem
 
+>[(a) Square channel in a solar air heater]()
+
 ## 2.1. Post-Processing of Results in OpenFOAM
 
 > ### [(a) Post-Processing Results with ParaView and OpenFOAM functionObjects](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/wiki/Post%E2%80%90Processing-Results-with-ParaView-and-OpenFOAM-functionObjects)
