@@ -16,7 +16,7 @@
 
 > ### [(a) Introduction to OpenFOAM and Workflow]()
 
-> ### [(b) Unsteady 3-D Forced Heat Convection]()
+> ### [(b) Unsteady 3-D Forced Heat Convection](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/tree/main/cases/Day-1/Part_1.2_tubeConv)
 
 ## 1.3. Hands-on setup of a 3-D unsteady forced convection problem
 
