@@ -161,3 +161,162 @@ Since the wall temperature is substantially higher than in the rest of the domai
 
 The obtained profile is visually more attractive and allows observing the axial evolution of temperature more clearly. However, it does not provide the actual wall temperature value.
 
+### 2.2.5 Glyph: Velocity Profile Plot
+
+This view is very useful for visualizing velocity profiles. To do this, we will use the **Glyph** filter on the **Slice** filter.
+
+* Click on Pipeline Browser > Slice1
+* Click on Filters > Common > Glyph
+* In Properties, select Orientation Array > U. This will generate arrows representing the velocity vector at each point.
+* Optionally, you can select the U field in **Scale Array**, and then choose Scale by Magnitude.
+* If desired, "unselect" the Slice view from the Pipeline Browser to stop seeing the temperature profile.
+* Zoom into the inlet region, where you will find a piston flow profile.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/25580ceb-73e0-4e8a-9a25-5f3364ea92a8)
+
+* Move to the pipe outlet by dragging the image to the right with the mouse to visualize the development of a turbulent profile [that seems to follow the 1/7 law](https://www.sciencedirect.com/science/article/pii/S0096300304000050).
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/6c5369a0-8283-43aa-a079-31abdaeb5ac3)
+
+#### 2.2.6 Plot over line: Defining Subsets of the Domain
+
+Imagine that we want to verify the axial velocity as a function of radius at different points in the pipe: at an inlet region $z_1 = 0.25 m$, and at the pipe outlet, $z_2 = 1 m$. Let's start with $z_2$:
+
+* Click on Pipeline Browser > foam.foam.
+* In Mesh Regions, select only patch/outlet
+* Click on Filters > Data Analysis > Plot Over Line
+* In Line Parameters, enter the coordinates of two points of a line that crosses from $-r$ to $r$. For example,
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/c8ce49cf-8a98-485d-8fe8-1902d492f7c6)
+
+* Click Apply
+* Scroll down to Series Parameters, and select only axial velocity, **U_Z**, in the y-axis. The z-axis shows a coordinate that is $0$ at $r = -R$ and $2R$ at $r = R$.
+* Note the emergence of a pseudo-parabolic profile, with a linear gradient near the walls showing the effect of the boundary layer.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/2d1f1799-24a1-4c5f-9e2e-19786a953ecf)
+
+* To find the profile at $z = 0.25m$, first click on Pipeline Browser > foam.foam, select the **internalMesh** region under Mesh Regions and click Apply.
+* Then click on PlotOverLine1 in the Pipeline Browser, change the z-coordinate of the normal vector to 0.25, and click Apply.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/9d570407-c9fc-491b-92e1-4d1f2ed9b414)
+
+A velocity profile similar to what would be expected from turbulent flow following the 1/7 law will appear, with a large velocity gradient near the walls and a nearly constant velocity flow further away.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/4620e083-641a-4b9c-8f77-95ace4abf874)
+
+#### 2.2.6 Integrate Variables + PlotDataOverTime
+
+The first filter calculates average properties in volumes and surfaces of interest. The second filter calculates the temporal evolution of a variable. The combination of both filters allows finding the temporal evolution of an average quantity, which is usually relevant for macroscopic property balances.
+
+For example, if we want to calculate the average temperature at the pipe outlet over time, we do the following:
+
+* Click on Pipeline Browser > foam.foam
+* Select exclusively `patch/outlet` under "Mesh Regions," temperature `T` under Cell Arrays, and click "Apply".
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/9f25a616-b167-4373-946e-2ebdab40f302)
+
+* Click on Pipeline Browser > foam.foam again
+* Click on Filters > Data Analysis > IntegrateVariables.
+* Check the "Divide Cell data By Volume" box in Properties, and then click Apply.
+* In the window on the right, select the dropdown menu to the right of "Attribute" and change "Point" to "Cell".
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/8b133ed7-6108-4294-90fc-b38dbc3ea5a2)
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/f1e55a2b-0533-45e0-991d-67796679ca04)
+
+* Click on the cell where the temperature appears at the top right.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/07598332-c2f1-4d85-b01e-a25e128f12bd)
+
+* Click on Filters > Data Analysis > Plot Data Over Time, then in the Field Association dropdown mark Cells, and finally press the Apply button.
+
+* A graph will appear on the right where the average temperature is not very visible. Go to Series Parameters and uncheck the box near the Area (stats) variable. This will improve the aesthetics of the graph showing the evolution of average temperature at the pipe outlet over time.
+
+![image](https://github.com/openfoam-ICL-UC/openfoam_intro_ES/assets/33637198/a6abc5b5-bd1e-4d4b-bddb-ed5987c9c942)
+
+## FunctionObjects for Calculating Engineering Quantities in OpenFOAM
+
+### Calculation of Heat Flux through Walls
+
+The heat flux entering through the walls of the pipe is defined as
+
+$$ \dot{Q_w} = \int_S - (\hat{\mathbf{n}} \cdot \mathbf{q}) dS = \int_S (\mathbf{n} \cdot k \nabla T) dS $$
+
+where \( k \) is the thermal conductivity of the fluid circulating inside the wall.
+
+The calculation of heat flux can be performed in three main steps:
+
+1. Calculate the temperature gradient on the wall using a functionObject in the system/controlDict dictionary.
+2. Integrate the dot product between the temperature gradient and the normal vector on the surface.
+3. Reconstruct the heat flux by multiplying the temperature gradient by the effective thermal conductivity, \( k_{eff} = k + k_t = 0.16 W/mK + 0.9 W/mK = 1.16 W/mK \).
+
+To accomplish this, it is necessary to incorporate two `functionObjects` into the `functions` dictionary in the file `system/controlDict`. The following code shows the implementation of the OpenFOAM `functionObjects`:
+
+```c++
+functions
+{
+    gradT
+    {
+        // Mandatory parameters
+
+        // Object name
+        type            grad;
+        libs            (fieldFunctionObjects);
+
+        // Dependent variable to apply the functionObject
+        field           T;
+
+        // Resulting field name after applying the object
+        result          gradT;
+
+        // Default region0 setting
+        region          region0;
+
+        // Generate a gradT field for each temperature
+        writeControl    writeTime;
+    }
+
+    dTdn
+    {
+        // Object name
+        // surfaceFieldValue allows arithmetic operations
+        // with scalar fields
+        type            surfaceFieldValue;
+        
+        // Standard
+        libs            (fieldFunctionObjects);
+
+        // Write the results of the integral operation
+        // for each stored time
+        writeControl    writeTime;
+
+        // Log the results into a file
+        // within the postProcessing folder
+        log             yes;
+
+        // Do not save the fields
+        writeFields     no;
+
+        // Region type: in this case,
+        // it is a patch because the integral
+        // is performed over a boundary
+        regionType      patch;
+
+        // Boundary name: walls, representing
+        // the pipe wall. This must be consistent
+        // with the names in the constant/polyMesh folder
+        name            walls;
+
+        // This operation, within surfaceFieldValue,
+        // integrates the dot product between the
+        // vector field and the surface normal vector
+        operation       areaNormalIntegrate;
+
+        fields
+        (
+            // temperature gradient vector
+            gradT
+        );
+    }
+}
+
