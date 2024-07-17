@@ -248,7 +248,7 @@ The calculation of heat flux can be performed in three main steps:
 
 1. Calculate the temperature gradient on the wall using a functionObject in the system/controlDict dictionary.
 2. Integrate the dot product between the temperature gradient and the normal vector on the surface.
-3. Reconstruct the heat flux by multiplying the temperature gradient by the effective thermal conductivity, \( k_{eff} = k + k_t = 0.16 W/mK + 0.9 W/mK = 1.16 W/mK \).
+3. Reconstruct the heat flux by multiplying the temperature gradient by the effective thermal conductivity, $ k_{eff} = k + k_t = 0.16 W/mK + 0.9 W/mK = 1.16 W/mK $.
 
 To accomplish this, it is necessary to incorporate two `functionObjects` into the `functions` dictionary in the file `system/controlDict`. The following code shows the implementation of the OpenFOAM `functionObjects`:
 
