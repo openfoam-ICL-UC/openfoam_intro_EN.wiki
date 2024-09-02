@@ -31,3 +31,5 @@
 > ### [(a) OpenFOAM Workflow for a Multicomponent Evaporation Case]()
 
 ## 2.3. Recycle a case to simulate a complex process
+
+> ### [(a) Multicomponent evaporation of mulled wine](https://github.com/openfoam-ICL-UC/openfoam_intro_EN/tree/main/cases/Day-2/Part_2.3_waterOilEvaporation/waterOilEvaporationHeatFlux)
